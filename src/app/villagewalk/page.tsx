@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "VillageWalk Remodeling & Improvements",
   description:
     "VillageWalk remodeling specialists—impact windows, entry doors, kitchens, baths, and exterior improvements for Naples homeowners.",
+  alternates: { canonical: "/villagewalk" },
 };
 
 const offerings = [

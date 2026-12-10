@@ -1,45 +1,91 @@
 "use client";
 
 import { useState } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
 import { ButtonLink } from "@/components/site/ButtonLink";
 import { COMPANY } from "@/lib/company";
+import { submitEstimateRequest } from "@/lib/web3forms";
+
+type FormError = {
+  message: string;
+  fallback: boolean;
+};
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function fieldValue(formData: FormData, key: string) {
+  const value = formData.get(key);
+  return typeof value === "string" ? value.trim() : "";
+}
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<FormError | null>(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (pending) return;
+
     setError(null);
-    setPending(true);
 
     const form = e.currentTarget;
     const formData = new FormData(form);
+    const name = fieldValue(formData, "name");
+    const email = fieldValue(formData, "email");
+    const phone = fieldValue(formData, "phone");
+    const message = fieldValue(formData, "message");
+    const botcheck = formData.get("botcheck") != null;
+
+    if (!name || !email || !message) {
+      setError({
+        message: "Please fill in your name, email, and project details.",
+        fallback: false,
+      });
+      return;
+    }
+
+    if (!EMAIL_PATTERN.test(email)) {
+      setError({
+        message: "Please enter a valid email address so we can reply.",
+        fallback: false,
+      });
+      return;
+    }
+
+    setPending(true);
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          phone: formData.get("phone"),
-          message: formData.get("message"),
-        }),
+      const result = await submitEstimateRequest({
+        name,
+        email,
+        phone,
+        message,
+        botcheck,
       });
 
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
-
-      if (!res.ok) {
-        setError(data.error || "Could not send your message. Please try again.");
+      if (!result.success) {
+        console.error("Web3Forms error:", result.message);
+        setError({
+          message: "We couldn't send your request.",
+          fallback: true,
+        });
         return;
       }
 
+      window.dataLayer = window.dataLayer ?? [];
+      sendGAEvent("event", "generate_lead", {
+        form_name: "request_free_estimate",
+        method: "web3forms",
+      });
       setSent(true);
       form.reset();
-    } catch {
-      setError("Could not send your message. Please call or email us directly.");
+    } catch (err) {
+      console.error("Estimate form error:", err);
+      setError({
+        message: "We couldn't send your request.",
+        fallback: true,
+      });
     } finally {
       setPending(false);
     }
@@ -47,8 +93,8 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="border border-bronze/30 bg-charcoal p-10 text-center">
-        <p className="font-serif text-2xl text-white">Thank you — we will be in touch shortly.</p>
+      <div className="border border-bronze/30 bg-charcoal p-10 text-center" role="status">
+        <p className="font-serif text-2xl text-white">Thank you — we&apos;ll be in touch soon.</p>
         <button
           type="button"
           className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-bronze"
@@ -61,7 +107,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="border border-bronze/30 bg-charcoal p-7 sm:p-9">
+    <form onSubmit={handleSubmit} className="border border-bronze/30 bg-charcoal p-7 sm:p-9" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
           <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50">
@@ -110,10 +156,38 @@ export function ContactForm() {
           className="mt-2 w-full resize-y rounded-md border border-white/15 bg-black/40 px-4 py-3.5 text-white outline-none focus:border-bronze disabled:opacity-60"
         />
       </label>
-      {error ? <p className="mt-4 text-sm text-red-400">{error}</p> : null}
+      <input
+        type="checkbox"
+        name="botcheck"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+        style={{ display: "none" }}
+      />
+      {error ? (
+        <p className="mt-4 text-sm text-red-400" role="alert">
+          {error.message}
+          {error.fallback ? (
+            <>
+              {" "}
+              Please call{" "}
+              <a href={`tel:${COMPANY.phoneTel}`} className="font-medium text-bronze hover:underline">
+                {COMPANY.phoneDisplay}
+              </a>{" "}
+              or email{" "}
+              <a href={`mailto:${COMPANY.email}`} className="font-medium text-bronze hover:underline">
+                {COMPANY.email}
+              </a>
+              .
+            </>
+          ) : null}
+        </p>
+      ) : null}
       <button
         type="submit"
         disabled={pending}
+        aria-busy={pending}
         className="mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-bronze px-6 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-bronze-dark disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {pending ? "Sending…" : "Request a Free Estimate"}

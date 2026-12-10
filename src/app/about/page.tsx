@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "About Us",
   description:
     "Learn about Penny Street Construction, LLC — Licensed Certified General Contractor CGC1540787 serving Naples and Tampa with craftsmanship and integrity.",
+  alternates: { canonical: "/about" },
 };
 
 const values = [
