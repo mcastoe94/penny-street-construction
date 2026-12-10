@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { GA_MEASUREMENT_ID, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const display = Cormorant_Garamond({
+const display = localFont({
+  src: "../fonts/cormorant-garamond-latin.woff2",
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  display: "swap",
 });
 
-const body = Outfit({
+const body = localFont({
+  src: "../fonts/outfit-latin.woff2",
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "300 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
