@@ -243,7 +243,7 @@ export function ContactAside() {
         </div>
         <div>
           <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">License</dt>
-          <dd className="mt-1 text-white">{COMPANY.license}</dd>
+          <dd className="mt-1 text-white">{COMPANY.licenseFull}</dd>
         </div>
       </dl>
       <ButtonLink href={`tel:${COMPANY.phoneTel}`} className="w-full">
