@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Services",
   description:
     "General contracting, impact windows and doors, renovations, commercial construction, and exterior doors in Naples and Tampa, FL.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {

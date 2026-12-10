@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Projects",
   description:
     "Featured luxury renovations, impact window installations, and construction projects by Penny Street Construction in Naples and Tampa.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {

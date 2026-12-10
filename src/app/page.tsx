@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/site/ButtonLink";
@@ -5,6 +6,10 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { COMPANY } from "@/lib/company";
 import { PROJECTS } from "@/lib/projects";
 import { SERVICES } from "@/lib/services";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const whyPoints = [
   "Licensed & Insured",

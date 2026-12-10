@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Contact Us",
   description:
     "Request a free estimate from Penny Street Construction. Call (727) 871-6357. Serving Naples and Tampa, Florida. License CGC1540787.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
