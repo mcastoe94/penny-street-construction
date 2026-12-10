@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { COMPANY } from "@/lib/company";
 import { GA_MEASUREMENT_ID, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -33,6 +34,29 @@ export const metadata: Metadata = {
     "Licensed Certified General Contractor CGC1540787. Luxury renovations, impact windows, doors, and commercial construction in Naples and Tampa, Florida.",
 };
 
+const contractor = {
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  "@id": `${SITE_URL}/#contractor`,
+  name: COMPANY.legalName,
+  url: SITE_URL,
+  email: COMPANY.email,
+  telephone: COMPANY.phoneTel,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "3135 Andorra Ct",
+    addressLocality: "Naples",
+    addressRegion: "FL",
+    postalCode: "34109",
+    addressCountry: "US",
+  },
+  hasCertification: {
+    "@type": "Certification",
+    name: "Florida Certified General Contractor License",
+    certificationIdentification: COMPANY.license,
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -41,6 +65,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(contractor).replace(/</g, "\\u003c") }}
+        />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
