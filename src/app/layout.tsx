@@ -22,6 +22,9 @@ const body = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: {
+    google: "RsqN3vZfyG_UydwDOsEfmV0HHmS-vss8cPwbpBlGmPk",
+  },
   title: {
     default: "Penny Street Construction, LLC | Naples & Tampa General Contractor",
     template: "%s | Penny Street Construction",
