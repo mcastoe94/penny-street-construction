@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { PROJECTS } from "@/lib/projects";
 import { SERVICES } from "@/lib/services";
 import { SITE_URL } from "@/lib/site";
 
@@ -18,11 +17,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const projectEntries: MetadataRoute.Sitemap = PROJECTS.map((project) => ({
-    url: `${SITE_URL}/projects/${project.slug}`,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
-
-  return [...staticEntries, ...serviceEntries, ...projectEntries];
+  return [...staticEntries, ...serviceEntries];
 }
