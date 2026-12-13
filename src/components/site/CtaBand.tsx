@@ -8,7 +8,7 @@ type Props = {
 
 export function CtaBand({
   title = "Let's Build Something Great Together",
-  description = "Request a free estimate or call us today. We proudly serve Naples and Tampa, Florida.",
+  description = `Request a free estimate or call us today. We serve ${COMPANY.serviceArea}.`,
 }: Props) {
   return (
     <section className="border-y border-bronze/25 bg-charcoal">

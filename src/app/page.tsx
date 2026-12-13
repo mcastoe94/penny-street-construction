@@ -29,12 +29,6 @@ const testimonials = [
     name: "Homeowner",
     place: "Naples, FL",
   },
-  {
-    quote:
-      "Clear communication, clean jobsite, and impact windows installed exactly as promised. We would hire them again without hesitation.",
-    name: "Homeowner",
-    place: "Tampa, FL",
-  },
 ];
 
 export default function HomePage() {
@@ -54,7 +48,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50" />
         <div className="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-end px-4 pb-20 pt-36 sm:px-6 lg:px-8">
           <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.3em] text-bronze">
-            Naples & Tampa · CGC1540787
+            Naples, FL · CGC1540787
           </p>
           <h1 className="animate-fade-up delay-100 mt-5 max-w-3xl font-serif text-5xl font-medium leading-[1.05] text-white sm:text-6xl lg:text-7xl">
             Building Quality.
@@ -77,7 +71,7 @@ export default function HomePage() {
               <span className="text-bronze">✓</span> Licensed Certified General Contractor
             </li>
             <li className="flex items-center gap-2">
-              <span className="text-bronze">✓</span> Serving Naples & Tampa
+              <span className="text-bronze">✓</span> Serving {COMPANY.serviceArea}
             </li>
             <li className="flex items-center gap-2">
               <span className="text-bronze">✓</span> Licensed & Insured
@@ -158,7 +152,7 @@ export default function HomePage() {
               </div>
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-bronze">Service Area</p>
-                <p className="mt-2 text-sm text-white/80">Naples, FL · Tampa, FL</p>
+                <p className="mt-2 text-sm text-white/80">{COMPANY.serviceArea}</p>
               </div>
             </div>
             <div className="mt-8">
@@ -193,7 +187,7 @@ export default function HomePage() {
                     <div className="absolute bottom-0 p-4">
                       <p className="text-sm font-medium text-white">{project.title}</p>
                       <p className="mt-1 text-xs uppercase tracking-[0.14em] text-bronze">
-                        {project.location}
+                        {project.location ?? project.category}
                       </p>
                     </div>
                   </div>
@@ -233,10 +227,9 @@ export default function HomePage() {
       <section className="border-y border-white/10 bg-charcoal-soft py-20">
         <div className="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-bronze">Service Area</p>
-          <h2 className="mt-3 font-serif text-4xl font-medium text-white">Serving Naples & Tampa, Florida</h2>
+          <h2 className="mt-3 font-serif text-4xl font-medium text-white">Serving {COMPANY.serviceArea}</h2>
           <p className="mx-auto mt-4 max-w-2xl text-white/70">
-            From VillageWalk and coastal Naples neighborhoods to Tampa homes and commercial
-            spaces—local expertise with luxury-level execution.
+            {COMPANY.serviceAreaDetails}
           </p>
         </div>
       </section>

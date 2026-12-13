@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject(slug);
   if (!project) return {};
   return {
-    title: `${project.title} · ${project.location}`,
+    title: [project.title, project.location].filter(Boolean).join(" · "),
     description: project.description,
     alternates: { canonical: `/projects/${project.slug}` },
   };
@@ -55,10 +55,12 @@ export default async function ProjectDetailPage({ params }: Props) {
             <aside className="border border-bronze/25 bg-black p-6 h-fit">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze">Details</p>
               <dl className="mt-4 space-y-4 text-sm">
-                <div>
-                  <dt className="text-white/45">Location</dt>
-                  <dd className="mt-1 text-white">{project.location}</dd>
-                </div>
+                {project.location && (
+                  <div>
+                    <dt className="text-white/45">Location</dt>
+                    <dd className="mt-1 text-white">{project.location}</dd>
+                  </div>
+                )}
                 <div>
                   <dt className="text-white/45">Category</dt>
                   <dd className="mt-1 text-white">{project.category}</dd>

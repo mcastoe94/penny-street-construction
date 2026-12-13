@@ -8,7 +8,7 @@ import { SERVICES } from "@/lib/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "General contracting, impact windows and doors, renovations, commercial construction, and exterior doors in Naples and Tampa, FL.",
+    "General contracting, impact windows and doors, renovations, commercial construction, and exterior doors in Naples and surrounding Southwest Florida.",
   alternates: { canonical: "/services" },
 };
 

@@ -27,11 +27,11 @@ export const metadata: Metadata = {
     google: "RsqN3vZfyG_UydwDOsEfmV0HHmS-vss8cPwbpBlGmPk",
   },
   title: {
-    default: "Penny Street Construction, LLC | Naples & Tampa General Contractor",
+    default: "Penny Street Construction, LLC | Naples General Contractor",
     template: "%s | Penny Street Construction",
   },
   description:
-    "Licensed Certified General Contractor CGC1540787. Luxury renovations, impact windows, doors, and commercial construction in Naples and Tampa, Florida.",
+    "Licensed Certified General Contractor CGC1540787. Luxury renovations, impact windows, doors, and commercial construction in Naples and surrounding Southwest Florida.",
 };
 
 const contractor = {

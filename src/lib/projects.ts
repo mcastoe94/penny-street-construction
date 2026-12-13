@@ -1,7 +1,7 @@
 export type Project = {
   slug: string;
   title: string;
-  location: string;
+  location?: string;
   category: string;
   services: string[];
   description: string;
@@ -27,9 +27,8 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "kitchen-remodel-tampa",
+    slug: "kitchen-remodel",
     title: "Kitchen Remodel",
-    location: "Tampa, FL",
     category: "Kitchen",
     services: ["Renovations & Remodeling"],
     description:
@@ -56,9 +55,8 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "whole-home-renovation-tampa",
+    slug: "whole-home-renovation",
     title: "Whole Home Renovation",
-    location: "Tampa, FL",
     category: "Renovation",
     services: ["General Contracting", "Renovations & Remodeling"],
     description:

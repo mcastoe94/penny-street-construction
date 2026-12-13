@@ -8,7 +8,7 @@ import { COMPANY } from "@/lib/company";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Penny Street Construction, LLC — Licensed Certified General Contractor CGC1540787 serving Naples and Tampa with craftsmanship and integrity.",
+    "Learn about Penny Street Construction, LLC — Licensed Certified General Contractor CGC1540787 serving Naples and surrounding Southwest Florida with craftsmanship and integrity.",
   alternates: { canonical: "/about" },
 };
 
@@ -41,7 +41,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About Us"
         title="A contractor built on trust and craftsmanship"
-        description={`${COMPANY.legalName} is led by ${COMPANY.owner}, serving Naples and Tampa homeowners and businesses. ${COMPANY.licenseFull}.`}
+        description={`${COMPANY.legalName} is led by ${COMPANY.owner}, serving homeowners and businesses in ${COMPANY.serviceArea}. ${COMPANY.licenseFull}.`}
         image="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80"
         imageAlt="Construction professionals on site"
       />
