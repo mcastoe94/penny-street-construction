@@ -41,7 +41,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About Us"
         title="A contractor built on trust and craftsmanship"
-        description={`${COMPANY.legalName} is led by ${COMPANY.owner} and licensed as a Certified General Contractor (${COMPANY.license}), serving Naples and Tampa homeowners and businesses.`}
+        description={`${COMPANY.legalName} is led by ${COMPANY.owner}, serving Naples and Tampa homeowners and businesses. ${COMPANY.licenseFull}.`}
         image="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80"
         imageAlt="Construction professionals on site"
       />
