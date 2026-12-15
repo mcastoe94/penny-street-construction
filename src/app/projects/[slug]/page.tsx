@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: [project.title, project.location].filter(Boolean).join(" · "),
     description: project.description,
     alternates: { canonical: `/projects/${project.slug}` },
+    // Portfolio details need verified case-study content before indexing.
+    robots: { index: false, follow: true },
   };
 }
 
