@@ -18,7 +18,7 @@ export function SiteFooter() {
             </div>
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
-            Proudly serving Naples and Tampa with luxury residential and commercial
+            Proudly serving {COMPANY.serviceArea} with luxury residential and commercial
             construction, renovations, impact windows, and premium exterior doors.
           </p>
         </div>
@@ -86,7 +86,7 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.
           </p>
-          <p>Licensed & Insured · Serving Naples & Tampa</p>
+          <p>Licensed & Insured · Serving {COMPANY.serviceArea}</p>
         </div>
       </div>
     </footer>

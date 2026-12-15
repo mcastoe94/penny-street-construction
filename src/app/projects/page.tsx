@@ -9,7 +9,7 @@ import { PROJECTS } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Featured luxury renovations, impact window installations, and construction projects by Penny Street Construction in Naples and Tampa.",
+    "Featured luxury renovations, impact window installations, and construction projects by Penny Street Construction.",
   alternates: { canonical: "/projects" },
 };
 
@@ -19,7 +19,7 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="Projects"
         title="Quality work that speaks for itself"
-        description="A selection of residential and specialty projects showcasing craftsmanship across Naples and Tampa."
+        description="A selection of residential and specialty projects showcasing our construction and remodeling work."
         image="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1600&q=80"
         imageAlt="Luxury renovated home"
       />
@@ -44,7 +44,7 @@ export default function ProjectsPage() {
                   </div>
                   <div className="border-t border-bronze/20 p-5">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze">
-                      {project.category} · {project.location}
+                      {[project.category, project.location].filter(Boolean).join(" · ")}
                     </p>
                     <h2 className="mt-2 font-serif text-2xl text-white">{project.title}</h2>
                     <p className="mt-2 text-sm text-white/65">{project.description}</p>

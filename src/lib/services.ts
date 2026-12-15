@@ -59,7 +59,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "Do you handle permits?",
-        a: "Yes. We manage permitting and inspections as part of our general contracting service for Naples and Tampa projects.",
+        a: "Yes. We manage permitting and inspections as part of our general contracting service for projects in the Naples area.",
       },
       {
         q: "Can you work with my architect or designer?",
@@ -70,9 +70,9 @@ export const SERVICES: Service[] = [
         a: "Yes. Penny Street Construction, LLC is a Licensed Certified General Contractor — CGC1540787.",
       },
     ],
-    seoTitle: "General Contractor Naples & Tampa FL | Penny Street Construction",
+    seoTitle: "General Contractor Naples FL | Penny Street Construction",
     seoDescription:
-      "Licensed Certified General Contractor CGC1540787 serving Naples and Tampa. Custom homes, renovations, and commercial project management.",
+      "Licensed Certified General Contractor CGC1540787 serving the Naples area. Custom homes, renovations, and commercial project management.",
   },
   {
     slug: "window-door-installation",
@@ -119,7 +119,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "Do you install impact windows?",
-        a: "Yes. Impact window and door installation is a core service for Naples and Tampa coastal homes.",
+        a: "Yes. Impact window and door installation is a core service for coastal homes in the Naples area.",
       },
       {
         q: "Will installation disrupt my home?",
@@ -132,7 +132,7 @@ export const SERVICES: Service[] = [
     ],
     seoTitle: "Impact Window Installation Naples FL | Penny Street Construction",
     seoDescription:
-      "Impact windows and premium door installation in Naples and Tampa. Storm protection, energy efficiency, and luxury finishes.",
+      "Impact windows and premium door installation in the Naples area. Storm protection, energy efficiency, and luxury finishes.",
   },
   {
     slug: "renovations-remodeling",
@@ -192,7 +192,7 @@ export const SERVICES: Service[] = [
     ],
     seoTitle: "Kitchen & Whole Home Renovation Naples FL | Penny Street",
     seoDescription:
-      "Luxury renovations and remodeling in Naples and Tampa—kitchens, baths, and whole-home transformations by CGC1540787.",
+      "Luxury renovations and remodeling in the Naples area—kitchens, baths, and whole-home transformations by CGC1540787.",
   },
   {
     slug: "commercial-construction",
@@ -247,12 +247,12 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Which commercial property types do you serve?",
-        a: "Offices, retail, restaurants, medical suites, and related commercial renovations in Naples and Tampa.",
+        a: "Offices, retail, restaurants, medical suites, and related commercial renovations in the Naples area.",
       },
     ],
     seoTitle: "Commercial Construction Naples FL | Tenant Build Outs",
     seoDescription:
-      "Commercial construction and tenant improvements in Naples and Tampa—offices, retail, restaurants, and medical build-outs.",
+      "Commercial construction and tenant improvements in the Naples area—offices, retail, restaurants, and medical build-outs.",
   },
   {
     slug: "exterior-doors",
@@ -307,12 +307,12 @@ export const SERVICES: Service[] = [
       },
       {
         q: "What materials do you recommend?",
-        a: "It depends on exposure and design. We advise on materials that perform in Naples and Tampa climates.",
+        a: "It depends on exposure and design. We advise on materials that perform in the Naples area’s climate.",
       },
     ],
     seoTitle: "Exterior Door Installation Naples FL | Entry & Impact Doors",
     seoDescription:
-      "Premium exterior door installation in Naples and Tampa—entry doors, sliding doors, French doors, and impact systems.",
+      "Premium exterior door installation in the Naples area—entry doors, sliding doors, French doors, and impact systems.",
   },
 ];
 
