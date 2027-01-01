@@ -4,6 +4,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { COMPANY } from "@/lib/company";
+import { SERVICES } from "@/lib/services";
 import { GA_MEASUREMENT_ID, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -54,6 +55,26 @@ const contractor = {
     "@type": "Certification",
     name: "Florida Certified General Contractor License",
     certificationIdentification: COMPANY.license,
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 26.242526,
+    longitude: -81.747746,
+  },
+  openingHours: "Mo-Fr 08:00-17:00",
+  areaServed: COMPANY.serviceAreaDetails,
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Construction services",
+    itemListElement: SERVICES.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.title,
+        description: service.description,
+        url: `${SITE_URL}/services/${service.slug}`,
+      },
+    })),
   },
 };
 
